@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.13-claude.2
+
+Bridge image: `ghcr.io/heff2010/shark2mqtt:1.11.0-claude.1`, based on the
+original bridge's v1.11.0:
+
+- **Login:** a failed Shark login no longer restarts the app over and over.
+  The bridge backs off, keeps using the saved token where it can, and tries a
+  browser login at most 3 times a day. A `shark2mqtt_authstate.json` file now
+  sits next to the token file.
+- **Accurate status:** entities show unavailable when the bridge is down or
+  the cloud reports the robot offline. Clean Mode keeps its value across
+  restarts.
+- **Polling:** fast only while the robot is cleaning, returning, paused, on a
+  job, or between the passes of a Deep run.
+- Fewer cloud calls, and a limit on how fast commands are sent.
+- Entity IDs are unchanged.
+
 ## 1.0.13-claude.1
 
 Bridge image: still `ghcr.io/heff2010/shark2mqtt:1.5.5-claude.5`.
