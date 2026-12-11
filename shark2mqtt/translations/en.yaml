@@ -90,3 +90,16 @@ configuration:
   log_file_days:
     name: Days of log files to keep
     description: Log files older than this are deleted automatically (default 14).
+  ayla_merge:
+    name: Ayla merge
+    description: >-
+      Off by default. Turn on only if a robot is missing because your Shark
+      account is only partly moved to the newer cloud.
+  map_image:
+    name: Floor plan image
+    description: Publish a floor plan image entity, on robots that have a room map.
+  map_show_scan:
+    name: Show floor scan
+    description: >-
+      Draw the robot's own floor scan (walls, explored floor) under the room
+      outlines in the floor plan image.

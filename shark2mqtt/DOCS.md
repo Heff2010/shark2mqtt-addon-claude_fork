@@ -45,5 +45,7 @@ If the log says `Shark login needed`, do a new login with the Token Saver extens
 - **Pause command value**: `1` (default) or `0`. Some models ignore `1` for pause. `0` may work instead, but on some models it means stop, so test it while watching the robot. The UR2850ZEUS needs `0`.
 - **MQTT**: by default the app gets the broker details from Home Assistant (recommended with the Mosquitto app). Turn off **Use Home Assistant's MQTT service** to enter them yourself.
 - **Poll interval / Active poll interval**: how often the Shark cloud is asked for status, idle (300 s) and while cleaning or a job exists (20 s).
+- **Floor plan image** (on by default) and **Show floor scan** (off): publish a floor plan image entity drawn from the robot's room map, optionally with the robot's own floor scan underneath.
+- **Ayla merge**: off by default. Turn it on only if a robot is missing because your Shark account is only partly moved to the newer cloud.
 - **Log level**: `DEBUG` shows the robot's raw values each poll, which helps when reporting a problem.
 - **Save log to files** (on by default) and **Days of log files to keep** (14): the app also writes its log to one file per day in `share/claude_shark2mqtt/logs`, for example `2026-11-06.log`. Open them with the Samba share or the File editor app. With `DEBUG` they take roughly 2 MB on a quiet day and up to about 30 MB on a busy one. They contain your device IDs and room names, so remove those before sharing a log.

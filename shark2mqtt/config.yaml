@@ -1,5 +1,5 @@
 name: Claude Shark2MQTT
-version: "1.0.8-claude.5"
+version: "1.0.13-claude.1"
 slug: claude_shark2mqtt
 description: >-
   Shark2MQTT with UR2850ZEUS fixes and a manual-login token option. Installs
@@ -34,6 +34,9 @@ options:
   log_level: INFO
   log_to_file: true
   log_file_days: 14
+  ayla_merge: false
+  map_image: true
+  map_show_scan: false
 schema:
   shark_token: password?
   browser_login: bool
@@ -54,3 +57,6 @@ schema:
   log_level: list(DEBUG|INFO|WARNING|ERROR)
   log_to_file: bool
   log_file_days: int(1,365)
+  ayla_merge: bool
+  map_image: bool
+  map_show_scan: bool
