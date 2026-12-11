@@ -38,6 +38,9 @@ BASE_OPTIONS = {
     "log_level": "DEBUG",
     "log_to_file": False,
     "log_file_days": 14,
+    "ayla_merge": False,
+    "map_image": True,
+    "map_show_scan": False,
 }
 
 pytestmark = pytest.mark.skipif(shutil.which("jq") is None, reason="needs jq")
@@ -151,3 +154,18 @@ def test_log_to_file_copies_wrapper_output(tmp_path):
     assert "Configuration loaded." in saved
     assert "Configuration loaded." in result.stdout
     assert REFRESH not in saved
+
+
+def test_map_and_ayla_options_passed_through(tmp_path):
+    result, env = run_wrapper(tmp_path, shark_token=REFRESH)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert env["AYLA_MERGE"] == "false"
+    assert env["MAP_IMAGE"] == "true"
+    assert env["MAP_SHOW_SCAN"] == "false"
+
+
+def test_boolean_off_reaches_the_bridge(tmp_path):
+    # jq's // drops false, so a switched-off option used to be left unset.
+    _, env = run_wrapper(tmp_path, shark_token=REFRESH, map_image=False, ayla_merge=True)
+    assert env["MAP_IMAGE"] == "false"
+    assert env["AYLA_MERGE"] == "true"

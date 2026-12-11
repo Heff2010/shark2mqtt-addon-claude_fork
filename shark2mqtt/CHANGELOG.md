@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.13-claude.1
+
+Bridge image: still `ghcr.io/heff2010/shark2mqtt:1.5.5-claude.5`.
+
+- Brings in the original app's changes up to its 1.0.13: the **Floor plan
+  image**, **Show floor scan** and **Ayla merge** options, a boolean option
+  turned off now reaches the bridge, and the app waits up to two minutes for
+  the MQTT broker's details at startup instead of falling back at once.
+- The original app's own browser login and pause options are already in this
+  app under the same names, and keep this app's defaults (browser login off).
+
 ## 1.0.8-claude.5
 
 Bridge image: `ghcr.io/heff2010/shark2mqtt:1.5.5-claude.5`
