@@ -63,6 +63,22 @@ jobs:
             if (!pin) throw new Error('SHARK2MQTT_VERSION missing or invalid in Dockerfile.');
             core.info(`Verified upstream: ${latest.tag_name}; pinned Docker image: ${pin}`);
 
+            // Forks start with Issues turned off, and creating an issue then fails
+            // the run (and emails a failure notice) on every schedule. Report the
+            // drift as a warning instead, and only alert through issues when the
+            // repository has them.
+            const { data: repoInfo } = await github.rest.repos.get({ owner, repo });
+            if (!repoInfo.has_issues) {
+              const newer = compare(latest.tag_name, pin) > 0;
+              const msg = newer
+                ? `Upstream ${latest.tag_name} is newer than the pinned ${pin}. ` +
+                  `Issues are disabled in this repository, so no alert issue was opened.`
+                : `Pinned image ${pin} is current with upstream ${latest.tag_name}.`;
+              if (newer) core.warning(msg); else core.info(msg);
+              await core.summary.addRaw(msg).write();
+              return;
+            }
+
             const allIssues = await github.paginate(github.rest.issues.listForRepo, {
               owner, repo, state: 'all', per_page: 100
             });
